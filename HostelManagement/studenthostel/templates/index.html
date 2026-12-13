@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static%}
+{% block title %}Home ||Hostel Management System{% endblock %}
+
+{% block content %}
+    <h2>Welcome to Hostel Management System</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit"
+        >Register</button>
+    </form>
+    <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+{% endblock %}

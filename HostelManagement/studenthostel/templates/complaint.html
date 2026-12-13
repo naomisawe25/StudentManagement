@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static%}
+{% block title %}Complaint{% endblock %}
+
+{% block content %}
+    <h2>{% if editing %}Edit Complaint{% else %}Submit a Complaint{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">{% if editing %}Update Complaint{% else %}Submit Complaint{% endif %}</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </form>
+{% endblock %}
